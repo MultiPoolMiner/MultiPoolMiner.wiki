@@ -12,7 +12,9 @@ The following data is stored for each mining machine (rig) and overwritten in th
 
 ###### **MinerName:** the current miner software the worker is running
 
-###### **Type:** device type set using the -devicename command, also used for sorting ###### **Pool:** current pool(s) the worker is mining on 
+###### **Type:** device type set using the -devicename command, also used for sorting 
+
+###### **Pool:** current pool(s) the worker is mining on 
 
 ###### **Path:** the miner application's path starting from /Bin as root. We will not store other user data! 
 
