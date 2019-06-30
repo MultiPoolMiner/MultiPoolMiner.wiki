@@ -101,7 +101,7 @@ Settings for each configured pool are stored in its own subsection. These settin
 
 Only mine the selected coins at the specified pool. E.g. To mine only Zcash & ZeroCoin at Zpool: 
 
-ˋ"ZpoolCoins": { "CoinName": [ "Zcash", "ZeroCoin" ] }ˋ
+`"ZpoolCoins": { "CoinName": [ "Zcash", "ZeroCoin" ] }`
 
 Note: Only the pools ending in ...Coins expose the coin name in their API. 
 
@@ -109,13 +109,13 @@ Note: Only the pools ending in ...Coins expose the coin name in their API.
 
 Do not use the configured algorithms for mining at the specified pool. E.g. To NOT mine Equihash and Ethash2gb at Zpool: 
 
-ˋ"ZpoolCoins": { "ExcludeAlgorithm": [ "Equihash", "Ethash2gb" ] }ˋ 
+`"ZpoolCoins": { "ExcludeAlgorithm": [ "Equihash", "Ethash2gb" ] }`
 
 #### ExcludeCoinName per pool [Zcash, ZeroCoin etc.] 
 
 Exclude selected coins from being mined at the specified pool. E.g. To NOT mine Zcash & ZeroCoin at Zpool: 
 
-"ZpoolCoins": { "ExcludeCoinName": [ "Zcash", "ZeroCoin" ] } 
+`"ZpoolCoins": { "ExcludeCoinName": [ "Zcash", "ZeroCoin" ] }`
 
 Note: Only the pools ending in ...Coins expose the coin name in their API. 
 
@@ -123,7 +123,7 @@ Note: Only the pools ending in ...Coins expose the coin name in their API.
 
 Do not use the pool endpoints in select regions. This may be useful when a pool has a problem with its endpoints in some regions, e.g. https://bitcointalk.org/index.php?topic=472510.msg51637436#msg51637436. E.g. To NOT use the MiningPoolHub mining endpoints in region 'Europe': 
 
-"MiningPoolHub": { "ExcludeRegion": [ "Europe" ] } 
+`"MiningPoolHub": { "ExcludeRegion": [ "Europe" ] }`
 
 Note: The values for 'Regions' must match the definitions in 'Regions.txt'. 
 
@@ -133,32 +133,41 @@ This parameter allows to define a required minimum number of workers at the pool
 
 Important: The general '-MinWorker' value is always applied. Only algorithms matching the global workers count will eventually be handled by the per-pool config. E.g. To ignore 'Ethash*' & 'Equihash1445' algorithms at MiningPoolHub if there are less than 10 workers set MinWorker like this: 
 
-"MiningPoolHub": { "MinWorker": { "Ethash*": 10, "Equihash1445": 10 } } 
+`"MiningPoolHub": { "MinWorker": { "Ethash*": 10, "Equihash1445": 10 } }`
 
 Note: Not all pools support this, for more information consult the pools web page or check the MPM web GUI If *-MinWorker* is set on a general AND pool level, then the lower number takes priority. 
 
 #### NiceHash internal wallet 
 
-If you have a NiceHash internal wallet you can configure MPM/NiceHash Pool to mine to the internal address. MPM will then use the lower pool fee of 1% for calculations. To use the NiceHash internal wallet modify the NiceHash pool section (you may have to create is first). Enter your "<YOUR_NICEHASH_INTERNAL_WALLET>" (of course you need to insert the real BTC address), and set the flag 
+If you have a NiceHash internal wallet you can configure MPM/NiceHash Pool to mine to the internal address. MPM will then use the lower pool fee of 1% for calculations. To use the NiceHash internal wallet modify the NiceHash pool section (you may have to create is first). Enter your "<YOUR_NICEHASH_INTERNAL_WALLET>" (of course you need to insert the real BTC address), and set the flag '"IsInternalWallet": true': 
 
-'"IsInternalWallet": true': "NiceHash": { "Wallets": { "BTC": "<YOUR_NICEHASH_INTERNAL_WALLET>" }, "IsInternalWallet": true } 
+ˋˋˋ
+"NiceHash": { 
+    "Wallets": {
+        "BTC": "<YOUR_NICEHASH_INTERNAL_WALLET>"
+    },
+ "IsInternalWallet": true 
+} 
+ˋˋˋ
 
 #### Payout currency 
 
 If a pool allows payout in another currency than BTC you can set the currency you wish to be paid. By default MPM will add ALL currencies configured by $Wallet as possible payout currencies for the pool. For each pool you can statically add a section similar to this (see http://localhost:3999/config) to your config file: 
 
-"Zpool": { "Wallets": { "BTC": "$Wallet" }, "Worker": "$WorkerName" } 
+`"Zpool": { "Wallets": { "BTC": "$Wallet" }, "Worker": "$WorkerName" }` 
 
 The payout currency is defined by this line: 
 
-"BTC": "$Wallet" 
+ˋ"BTC": "$Wallet"ˋ
 
-MPM will use the the wallet address from the start.bat file E.g. to change the payout currency for Zpool to LiteCoin replace the line for BTC with "LTC": "<YOUR_LITECOIN_ADDRESS>", (of course you need to insert a real LTC address) 
+MPM will use the the wallet address from the start.bat file E.g. to change the payout currency for Zpool to LiteCoin replace the line for BTC with ˋ"LTC": "<YOUR_LITECOIN_ADDRESS>"ˋ, (of course you need to insert a real LTC address) 
 
+ˋˋˋ
 "Zpool": {
- "Wallets": { "LTC": "<YOUR_LITECOIN_ADDRESS>" },
- "Worker": "$WorkerName" 
+   "Wallets": { "LTC": "<YOUR_LITECOIN_ADDRESS>" },
+   "Worker": "$WorkerName" 
 } 
+ˋˋˋ
 
 Note: Not all pools support this, for more information consult the pools web page 
 
@@ -166,7 +175,7 @@ Note: Not all pools support this, for more information consult the pools web pag
 
 If you feel that a pool is exaggerating its estimations then set a penalty factor to lower projected projected calculations. E.g. You feel that Zpool is exaggerating its estimations by 10% - Set PricePenaltyFactor to 0.9: 
 
-"Zpool": { ... "PricePenaltyFactor": 0.9, ... } 
+ˋ"Zpool": { ... "PricePenaltyFactor": 0.9, ... }ˋ
 
 Note: This is also a general parameter (see *-PricePenaltyFactor*). If both parameters - general and pool - are present, then the pool parameter takes precedence. 
 
@@ -176,7 +185,7 @@ Only use the pool endpoints is selected regions.
 
 This may be useful when a pool has a problem with its endpoints in some regions, e.g. https://bitcointalk.org/index.php?topic=472510.msg51637436#msg51637436. E.g. To use MiningPoolHub mining endpoints in regions 'Asia' and 'US' ONLY: 
 
-"MiningPoolHub": { "Region": [ "Asia", "US" ] } 
+ˋ"MiningPoolHub": { "Region": [ "Asia", "US" ] }ˋ
 
 Note: The values for 'Regions' must match the definitions in 'Regions.txt'. 
 
@@ -184,7 +193,29 @@ Note: The values for 'Regions' must match the definitions in 'Regions.txt'.
 
 Check the pools web page for more information first! For ZergPool(Coins) solo or party mining edit the config file as follows: 
 
-"Pools": { "ZergPool": { "PasswordSuffix": { "Algorithm": { "*": "", "Equihash": ",m=solo" } } }, "ZergPoolCoins": { "PasswordSuffix": { "Algorithm": { "*": "", "Equihash": ",m=solo" }, "CoinName": { "*": "", "Digibyte": ",m=solo" } } } } 
+ˋˋˋ
+"Pools": {
+    "ZergPool": { 
+        "PasswordSuffix": { 
+            "Algorithm": { 
+                "*": "", 
+                "Equihash": ",m=solo"
+            }
+        } 
+    },
+    "ZergPoolCoins": {
+        "PasswordSuffix": {
+            "Algorithm": { 
+                "*": "", 
+                "Equihash": ",m=solo"
+            },
+        "CoinName": {
+            "*": "",
+            "Digibyte": ",m=solo"
+        }
+    }
+} 
+ˋˋˋ
 
 "*" will be appended to any algorithm / coinname. No other wildcards are allowed. All values are cumulative, so if you specify a value for algorithm AND coinname, then both values will be appended. 
 
@@ -196,7 +227,27 @@ Settings for each configured miner are stored in its own subsection. These setti
 
 E.g. To exclude the Ethash3gb algorithm from any version of the AMD_NVIDIA-ClaymoreEthash miner: 
 
-"MinersLegacy": { "AMD_NVIDIA-ClaymoreEthash": { "*": { "ExcludeAlgorithm": [ "Ethash2gb" ] }, }, }, E.g. To exclude the Ethash2gb or Blake2s algorithms from AMD_NVIDIA-ClaymoreEthash_v14.7 miner: "MinersLegacy": { "AMD_NVIDIA-ClaymoreEthash": { "v14.6": { "ExcludeAlgorithm": [ "Blake2s", "Ethash2gb" ] }, }, }, 
+ˋˋˋ
+"MinersLegacy": { 
+    "AMD_NVIDIA-ClaymoreEthash": { 
+        "*": { 
+            "ExcludeAlgorithm": [ "Ethash2gb" ] 
+        }, 
+    }, 
+}, 
+ˋˋˋ
+
+E.g. To exclude the Ethash2gb or Blake2s algorithms from AMD_NVIDIA-ClaymoreEthash_v14.7 miner: 
+
+ˋˋˋ
+"MinersLegacy": { 
+    "AMD_NVIDIA-ClaymoreEthash": { 
+        "v14.6": { 
+            "ExcludeAlgorithm": [ "Blake2s", "Ethash2gb" ] 
+        }, 
+    }, 
+},
+ˋˋˋ
 
 "*" stands for ANY miner version. The algorithm name must be entered in the normalized form as returned by Get-Algorithm. If both, a version specific and generic config ("*") exist, then all matching algorithms are excluded. 
 
@@ -204,11 +255,27 @@ E.g. To exclude the Ethash3gb algorithm from any version of the AMD_NVIDIA-Claym
 
 Note: not all miners support turning off their built in fees, others will reduce the hashrate, check the miners web page for more information E.g. To disable the dev fee mining from any version of the AMD_NVIDIA-ClaymoreEthash miner: 
 
-"MinersLegacy": { "AMD_NVIDIA-ClaymoreEthash": { "*": { "DisableDevFeeMining": true }, }, },
+ˋˋˋ
+"MinersLegacy": { 
+    "AMD_NVIDIA-ClaymoreEthash": { 
+        "*": { 
+            "DisableDevFeeMining": true 
+        }, 
+    }, 
+},
+ˋˋˋ
 
 E.g. To disable the dev fee mining from AMD_NVIDIA-ClaymoreEthash_v14.7 miner: 
 
-"MinersLegacy": { "AMD_NVIDIA-ClaymoreEthash": { "v14.6": { "DisableDevFeeMining": true }, }, }, 
+ˋˋˋ
+"MinersLegacy": { 
+    "AMD_NVIDIA-ClaymoreEthash": { 
+        "v14.6": { 
+            "DisableDevFeeMining": true 
+        }, 
+    }, 
+},
+ˋˋˋ 
 
 "*" stands for ANY miner version. If this setting is defined in multiple places (version specific, version generic ("*") and global), then the most specific value is used. 
 
@@ -216,11 +283,36 @@ E.g. To disable the dev fee mining from AMD_NVIDIA-ClaymoreEthash_v14.7 miner:
 
 Storing the miner configuration in the config file allows for easier version / miner file upgrades. There is no need to edit the miner files. 
 
-"MinersLegacy": { "AMD_NVIDIA-ClaymoreEthash": { "*": { "CommonParameters": "", "Parameters": { "*": " --no-crashreport", "Ethash2gb": " -ethi 9", "Ethash2gbPascal-20": " -colors" } }, "v14.6": { "CommonParameters": "", "Parameters": { "*": " --no-crashreport", "Ethash2gb": " -ethi 9", "Ethash2gbPascal-20": " -colors" } } } } 
+ˋˋˋ
+"MinersLegacy": { 
+    "AMD_NVIDIA-ClaymoreEthash": { 
+       "*": { 
+            "CommonParameters": "", 
+            "Parameters": { 
+                "*": " --no-crashreport", 
+                "Ethash2gb": " -ethi 9", 
+                "Ethash2gbPascal-20": " -colors" 
+            } 
+        }, 
+        "v14.6": { 
+            "CommonParameters": "", 
+            "Parameters": { 
+                "*": " --no-crashreport", 
+                "Ethash2gb": " -ethi 9", 
+                "Ethash2gbPascal-20": " -colors" 
+            } 
+        } 
+    } 
+} 
+ˋˋˋ
 
 The miner name must be entered without the ending version number (e.g. for AMD_NVIDIA-ClaymoreEthash_v14.7 remove _v14.6) The algorithm name must be entered in the normalized form as returned by Get-Algorithm. 
 
-Note: All parameter values must be entered with a leading space (' ') character! "*" stands for ANY version or ANY algorithm. **If both, specific (e.g. miner version / algorithm name) and generic config ("*") exist, then only the specific config is used. The generic config will be ignored entirely.** 
+Note: All parameter values must be entered with a leading space (' ') character! 
+
+"*" stands for ANY version or ANY algorithm. 
+
+**If both, specific (e.g. miner version / algorithm name) and generic config ("*") exist, then only the specific config is used. The generic config will be ignored entirely.** 
 
 **Important: The miner config defined in the config file overrides all 'out-of-the-box' config that is defined in the miner definition file.
 
@@ -232,11 +324,52 @@ CommonParameters: These settings will be added to the miner command line for ALL
 
 MPM stores all default miner commands (= what algos to mine) in the miner file. You can override these commands with your own by modifing the config file: 
 
-"MinersLegacy": { "AMD_NVIDIA-ClaymoreEthash": { "*": { "Commands": [ { "MainAlgorithm": "Ethash2gb", "MinMemGB": 2, "SecondaryAlgorithm": "blake2s", "SecondaryIntensity": 25, "Params": " -colors" }, { "MainAlgorithm": "ethash3gb", "MinMemGB": 2, "SecondaryAlgorithm": "blake2s", "SecondaryIntensity": 35, "Params": " -colors" } ] }, "v14.6": { "Commands": [ { "MainAlgorithm": "Ethash2gb", "MinMemGB": 2, "SecondaryAlgorithm": "blake2s", "SecondaryIntensity": 25, "Params": " -colors" }, { "MainAlgorithm": "ethash3gb", "MinMemGB": 2, "SecondaryAlgorithm": "blake2s", "SecondaryIntensity": 35, "Params": " -colors" } ] } } } 
+ˋˋˋ
+"MinersLegacy": { 
+    "AMD_NVIDIA-ClaymoreEthash": { 
+        "*": { 
+            "Commands": [ { 
+                "MainAlgorithm": "Ethash2gb", 
+                "MinMemGB": 2
+                "SecondaryAlgorithm": "blake2s", 
+                "SecondaryIntensity": 25, 
+                "Params": " -colors" 
+            }, 
+            { 
+                "MainAlgorithm": "ethash3gb", 
+                "MinMemGB": 2, 
+                "SecondaryAlgorithm": "blake2s",
+                "SecondaryIntensity": 35, 
+                "Params": " -colors" 
+             } ] 
+          }, 
+          "v14.6": { 
+              "Commands": [ { 
+                  "MainAlgorithm": "Ethash2gb",
+                  "MinMemGB": 2, 
+                  "SecondaryAlgorithm": "blake2s", 
+                  "SecondaryIntensity": 25, 
+                  "Params": " -colors" 
+              }, 
+              { 
+                  "MainAlgorithm": "ethash3gb", 
+                  "MinMemGB": 2, 
+                  "SecondaryAlgorithm": "blake2s", 
+                  "SecondaryIntensity": 35, 
+                  "Params": " -colors" 
+              } ] 
+         } 
+     } 
+} 
+ˋˋˋ
 
 The miner name must be entered without the ending version number (e.g. for AMD_NVIDIA-ClaymoreEthash_v14.7 remove _v14.6) 
 
-The algorithm name must be entered in the normalized form as returned by Get-Algorithm. Commands must match the data structure as found in the exeisting miner files. Not all miners use the same parameters. "*" stands for ANY version or ANY algorithm. **If both, specific (e.g. miner version / algorithm name) and generic config ("*") exist, then only the specific config is used. The generic config will be ignored entirely.** 
+The algorithm name must be entered in the normalized form as returned by Get-Algorithm. Commands must match the data structure as found in the exeisting miner files. Not all miners use the same parameters. 
+
+"*" stands for ANY version or ANY algorithm. 
+
+**If both, specific (e.g. miner version / algorithm name) and generic config ("*") exist, then only the specific config is used. The generic config will be ignored entirely.** 
 
 **Important: The miner commands defined in the config file override all 'out-of-the-box' commands that are defined in the miner definition file.** 
 
@@ -247,11 +380,19 @@ MPM can execute any program/script/batch file on any of these events:
 - after a miner got startet (PostStartCommand) 
 - before a miner gets started (PreStopCommand) 
 - after a miner got stopped (PostStopCommand) 
-- after miner failure got detected(PostFailureCommand) 
+- after miner failure got detected (PostFailureCommand) 
 
 Modify the config file to define the program and its parameters. E.g. 
 
-"MinersLegacy": { "*": { "PreStartCommand": "_ the command put here would be run before ANY miner gets started", "PostStartCommand": "cmd.exe /c ECHO $((Get-Date).ToUniversalTime()): Starting miner ($($Miner.Name) {$(($Miner.Algorithm | ForEach-Object {\"$($_)@$($Pools.$_.Name)\"}) -join \"; \")}). >> .\\Logs\\minerstart.log", "PreStopCommand": "REM run this command before the miner gets stopped", "PostStopCommand": "cmd.exe /c ECHO $((Get-Date).ToUniversalTime()): Stopped miner ($($Miner.Name) {$(($Miner.Algorithm | ForEach-Object {\"$($_)@$($Pools.$_.Name)\"}) -join \"; \")}). >> .\\Logs\\minerstop.log", "PostFailureCommand": "_ the command put here would be run after any miner failure" }, "AMD_NVIDIA-lolMinerEquihash": { "*": { "PreStartCommand": "'C:\\Program Files (x86)\\MSI Afterburner\\MSIAfterburner.exe' -Profile1", "PostStartCommand": "" "PreStopCommand": "_ the command put here would be run before AMD_NVIDIA-lolMinerEquihash miner (any version) gets stopped", "PostStopCommand": "", "PostFailureCommand": "" } }, "NVIDIA-CryptoDredge": { "v0.19.1": { "PreStartCommand": "'C:\\Program Files (x86)\\MSI Afterburner\\MSIAfterburner.exe' -Profile2", "PostStartCommand": "" "PreStopCommand": "_ the command put here would be run before NVIDIA-CryptoDredge_v0.18.0 miner gets stopped", "PostStopCommand": "", "PostFailureCommand": "shutdown /r /t 10" } } } 
+ˋˋˋ
+"MinersLegacy": { 
+    "*": { 
+        "PreStartCommand": "_ the command put here would be run before ANY miner gets started", 
+        "PostStartCommand": "cmd.exe /c ECHO $((Get-Date).ToUniversalTime()): Starting miner ($($Miner.Name) {$(($Miner.Algorithm | ForEach-Object {\"$($_)@$($Pools.$_.Name)\"}) -join \"; \")}). >> .\\Logs\\minerstart.log", 
+        "PreStopCommand": "REM run this command before the miner gets stopped", 
+        "PostStopCommand": "cmd.exe /c ECHO $((Get-Date).ToUniversalTime()): Stopped miner ($($Miner.Name) {$(($Miner.Algorithm | ForEach-Object {\"$($_)@$($Pools.$_.Name)\"}) -join \"; \")}). >> .\\Logs\\minerstop.log", 
+         "PostFailureCommand": "_ the command put here would be run after any miner failure" }, "AMD_NVIDIA-lolMinerEquihash": { "*": { "PreStartCommand": "'C:\\Program Files (x86)\\MSI Afterburner\\MSIAfterburner.exe' -Profile1", "PostStartCommand": "" "PreStopCommand": "_ the command put here would be run before AMD_NVIDIA-lolMinerEquihash miner (any version) gets stopped", "PostStopCommand": "", "PostFailureCommand": "" } }, "NVIDIA-CryptoDredge": { "v0.19.1": { "PreStartCommand": "'C:\\Program Files (x86)\\MSI Afterburner\\MSIAfterburner.exe' -Profile2", "PostStartCommand": "" "PreStopCommand": "_ the command put here would be run before NVIDIA-CryptoDredge_v0.18.0 miner gets stopped", "PostStopCommand": "", "PostFailureCommand": "shutdown /r /t 10" } } } 
+ˋˋˋ
 
 "*" stands for ANY miner or ANY miner version. The miner name must be entered without the ending version number (e.g. for NVIDIA-CryptoDredge_v18.0 remove _v18.0) 
 
@@ -263,7 +404,9 @@ Modify the config file to define the program and its parameters. E.g.
 
 You can also use any MPM internal variables or simple powershell code like this: 
 
+ˋˋˋ
 "PreStartCommand": "$(if (($Miner.Algorithm | Select-Object -Index 0) -eq \"MTP") {\"'C:\\Program Files\\Tools\\MSI Afterburner\\MSIAfterburner.exe' -Profile1\"})", "PostStartCommand": "cmd.exe /c ECHO $((Get-Date).ToUniversalTime()): Started miner ($($Miner.Name) {$(($Miner.Algorithm | ForEach-Object {\"$($_)@$($Pools.$_.Name)\"}) -join \"; \")}). >> .\\Logs\\minerstart.log" 
+ˋˋˋ
 
 ### Advanced general configuration 
 
@@ -271,9 +414,13 @@ Settings in this section affect the overall behaviour of MPM and will take prece
 
 #### DevicePciOrderMapping 
 
-Some miners (currently Claymore*, Gminer, lolMinerEquihash, Nanominer, SRBMinerCryptonight & Wildrig) enumerate the GPU devices based on the PCI deviceID. All other miners use the device order as returned by the OpenCL API. The result of the two ordering methods can be differnt and will lead to invalid device selectons where two miners, e.g. Gminer and ClaymoreDual, are selecting different device IDs, but as a consequence will finally end up running on the same GPU causing errors. To manually override the PCI deviceID mapping create a section in the config file similar to this: 
+Some miners (currently Claymore*, Gminer, lolMinerEquihash, Nanominer, SRBMinerCryptonight & Wildrig) enumerate the GPU devices based on the PCI deviceID. All other miners use the device order as returned by the OpenCL API. 
 
-{ ... "DevicePciOrderMapping": { "GPU#00": "0", "GPU#01": "1", "GPU#02": "3", "GPU#03": "2" }, ... } 
+The result of the two ordering methods can be differnt and will lead to invalid device selectons where two miners, e.g. Gminer and ClaymoreDual, are selecting different device IDs, but as a consequence will finally end up running on the same GPU causing errors. 
+
+To manually override the PCI deviceID mapping create a section in the config file similar to this: 
+
+ˋ{ ... "DevicePciOrderMapping": { "GPU#00": "0", "GPU#01": "1", "GPU#02": "3", "GPU#03": "2" }, ... }ˋ
 
 Note: In most cases there is no need for this extra mapping and all miners will operate just fine. This mapping only applies to miners using the PCI deviceID for the device enumeration. More info can be found here: https://github.com/nanopool/nanominer/issues/30 https://github.com/develsoftware/GMinerRelease/issues/18 
 
@@ -281,13 +428,13 @@ Note: In most cases there is no need for this extra mapping and all miners will 
 
 Beginning with version 3.1.0 MPM makes miner and pool fees part of the profitability calculation. This will lead to somewhat lower, but more accurate profit estimates. To ignore miner and pool fees (as older versions did) add '"IgnoreFees": true' to the general section: 
 
-{ ... "SwitchingPrevention": "$SwitchingPrevention", "IgnoreFees": true, ... } 
+ˋ{ ... "SwitchingPrevention": "$SwitchingPrevention", "IgnoreFees": true, ... }ˋ
 
 #### PricePenaltyFactor 
 
 Default factor with which MPM multiplies the prices reported by ALL pools. The default value is 1 (valid range is from 0.1 to 1.0). E.g. You feel that MPM is exaggerating its profit estimations by 20% for ALL pools - Set PricePenaltyFactor to 0.8: 
 
-} ... "SwitchingPrevention": "$SwitchingPrevention", "PricePenaltyFactor": 0.8, ... } 
+ˋ{ ... "SwitchingPrevention": "$SwitchingPrevention", "PricePenaltyFactor": 0.8, ... }ˋ
 
 Note: This is also a pool parameter (see *PricePenaltyFactor per pool*). If both parameters - general and pool - are present, then the pool parameter takes precedence. 
 
@@ -295,7 +442,7 @@ Note: This is also a pool parameter (see *PricePenaltyFactor per pool*). If both
 
 By default MPM hides most miner windows as to not steal focus. All miners write their output to files in the Log folder. To show the miner windows add '"ShowMinerWindow": true' to the general section: 
 
-{ ... "SwitchingPrevention": "$SwitchingPrevention", "ShowMinerWindow": true, ... } 
+ˋ{ ... "SwitchingPrevention": "$SwitchingPrevention", "ShowMinerWindow": true, ... }ˋ
 
 Note: Showing the miner windows disables writing the miner output to log files. Miners of API type 'Wrapper' will remain hidden. 
 
@@ -303,15 +450,14 @@ Note: Showing the miner windows disables writing the miner output to log files. 
 
 MPM can gather the pending BTC balances from all configured pools. To display the balances of all enabled pools (excluding those that are excluded with *-ExcludeMinerName*) on the summary screen and in the web GUI add '"ShowPoolBalances": true' to the general section: 
 
-{ ... "SwitchingPrevention": "$SwitchingPrevention", "ShowPoolBalances": true ... } 
+ˋ{ ... "SwitchingPrevention": "$SwitchingPrevention", "ShowPoolBalances": true ... }ˋ
 
 To display the sum of each currency in the balances (depending on 'ShowPoolBalancesExcludedPools' including those that are excluded with 'ExcludeMinerName') and the exchange rates for all currencies on the summary screen add '"ShowPoolBalancesDetails": true' to the general section: 
 
-``` 
-{ ... "SwitchingPrevention": "$SwitchingPrevention", "ShowPoolBalancesDetails": true, ... }
+`{ ... "SwitchingPrevention": "$SwitchingPrevention", "ShowPoolBalancesDetails": true, ... }ˋ
 
 To display the balances of all pools (including those that are excluded with *-ExcludeMinerName*) on the summary screen and in the web GUI add '"ShowPoolBalances": true' to the general section: 
 
-{ ... "SwitchingPrevention": "$SwitchingPrevention", "ShowPoolBalancesExcludedPools": true ... } 
+ˋ{ ... "SwitchingPrevention": "$SwitchingPrevention", "ShowPoolBalancesExcludedPools": true ... }ˋ
 
 Note: Only balances in BTC are listed, other currencies are currently not supported.
