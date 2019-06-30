@@ -101,7 +101,9 @@ Settings for each configured pool are stored in its own subsection. These settin
 
 Only mine the selected coins at the specified pool. E.g. To mine only Zcash & ZeroCoin at Zpool: 
 
-`"ZpoolCoins": { "CoinName": [ "Zcash", "ZeroCoin" ] }`
+`ˋˋ
+"ZpoolCoins": { "CoinName": [ "Zcash", "ZeroCoin" ] }
+ˋˋ`
 
 Note: Only the pools ending in ...Coins expose the coin name in their API. 
 
@@ -109,13 +111,17 @@ Note: Only the pools ending in ...Coins expose the coin name in their API.
 
 Do not use the configured algorithms for mining at the specified pool. E.g. To NOT mine Equihash and Ethash2gb at Zpool: 
 
-`"ZpoolCoins": { "ExcludeAlgorithm": [ "Equihash", "Ethash2gb" ] }`
+`ˋˋ
+"ZpoolCoins": { "ExcludeAlgorithm": [ "Equihash", "Ethash2gb" ] }
+ˋˋ`
 
 #### ExcludeCoinName per pool [Zcash, ZeroCoin etc.] 
 
 Exclude selected coins from being mined at the specified pool. E.g. To NOT mine Zcash & ZeroCoin at Zpool: 
 
-`"ZpoolCoins": { "ExcludeCoinName": [ "Zcash", "ZeroCoin" ] }`
+ˋˋ`
+"ZpoolCoins": { "ExcludeCoinName": [ "Zcash", "ZeroCoin" ] }
+ˋˋ`
 
 Note: Only the pools ending in ...Coins expose the coin name in their API. 
 
@@ -123,7 +129,9 @@ Note: Only the pools ending in ...Coins expose the coin name in their API.
 
 Do not use the pool endpoints in select regions. This may be useful when a pool has a problem with its endpoints in some regions, e.g. https://bitcointalk.org/index.php?topic=472510.msg51637436#msg51637436. E.g. To NOT use the MiningPoolHub mining endpoints in region 'Europe': 
 
-`"MiningPoolHub": { "ExcludeRegion": [ "Europe" ] }`
+ˋˋ`
+"MiningPoolHub": { "ExcludeRegion": [ "Europe" ] }
+ˋˋ`
 
 Note: The values for 'Regions' must match the definitions in 'Regions.txt'. 
 
@@ -133,7 +141,9 @@ This parameter allows to define a required minimum number of workers at the pool
 
 Important: The general '-MinWorker' value is always applied. Only algorithms matching the global workers count will eventually be handled by the per-pool config. E.g. To ignore 'Ethash*' & 'Equihash1445' algorithms at MiningPoolHub if there are less than 10 workers set MinWorker like this: 
 
-`"MiningPoolHub": { "MinWorker": { "Ethash*": 10, "Equihash1445": 10 } }`
+ˋˋ`
+"MiningPoolHub": { "MinWorker": { "Ethash*": 10, "Equihash1445": 10 } }
+ˋˋ`
 
 Note: Not all pools support this, for more information consult the pools web page or check the MPM web GUI If *-MinWorker* is set on a general AND pool level, then the lower number takes priority. 
 
@@ -154,11 +164,15 @@ If you have a NiceHash internal wallet you can configure MPM/NiceHash Pool to mi
 
 If a pool allows payout in another currency than BTC you can set the currency you wish to be paid. By default MPM will add ALL currencies configured by $Wallet as possible payout currencies for the pool. For each pool you can statically add a section similar to this (see http://localhost:3999/config) to your config file: 
 
-`"Zpool": { "Wallets": { "BTC": "$Wallet" }, "Worker": "$WorkerName" }` 
+ˋˋ`
+"Zpool": { "Wallets": { "BTC": "$Wallet" }, "Worker": "$WorkerName" }
+ˋˋ`
 
 The payout currency is defined by this line: 
 
-ˋ"BTC": "$Wallet"ˋ
+ˋˋˋ
+"BTC": "$Wallet"
+ˋˋˋ
 
 MPM will use the the wallet address from the start.bat file E.g. to change the payout currency for Zpool to LiteCoin replace the line for BTC with ˋ"LTC": "<YOUR_LITECOIN_ADDRESS>"ˋ, (of course you need to insert a real LTC address) 
 
@@ -175,7 +189,9 @@ Note: Not all pools support this, for more information consult the pools web pag
 
 If you feel that a pool is exaggerating its estimations then set a penalty factor to lower projected projected calculations. E.g. You feel that Zpool is exaggerating its estimations by 10% - Set PricePenaltyFactor to 0.9: 
 
-ˋ"Zpool": { ... "PricePenaltyFactor": 0.9, ... }ˋ
+ˋˋˋ
+"Zpool": { ... "PricePenaltyFactor": 0.9, ... }
+ˋˋˋ
 
 Note: This is also a general parameter (see *-PricePenaltyFactor*). If both parameters - general and pool - are present, then the pool parameter takes precedence. 
 
@@ -185,7 +201,9 @@ Only use the pool endpoints is selected regions.
 
 This may be useful when a pool has a problem with its endpoints in some regions, e.g. https://bitcointalk.org/index.php?topic=472510.msg51637436#msg51637436. E.g. To use MiningPoolHub mining endpoints in regions 'Asia' and 'US' ONLY: 
 
-ˋ"MiningPoolHub": { "Region": [ "Asia", "US" ] }ˋ
+ˋˋˋ
+"MiningPoolHub": { "Region": [ "Asia", "US" ] }
+ˋˋˋ
 
 Note: The values for 'Regions' must match the definitions in 'Regions.txt'. 
 
@@ -318,7 +336,7 @@ Note: All parameter values must be entered with a leading space (' ') character!
 
 ** Parameters: These settings will be added to the miner command line for the selected miner algorithm. 
 
-CommonParameters: These settings will be added to the miner command line for ALL miner algorithms. Parameters and CommonParameters are cumulative. 
+** CommonParameters: These settings will be added to the miner command line for ALL miner algorithms. Parameters and CommonParameters are cumulative. 
 
 #### Add custom miner commands 
 
@@ -420,7 +438,9 @@ The result of the two ordering methods can be differnt and will lead to invalid 
 
 To manually override the PCI deviceID mapping create a section in the config file similar to this: 
 
-ˋ{ ... "DevicePciOrderMapping": { "GPU#00": "0", "GPU#01": "1", "GPU#02": "3", "GPU#03": "2" }, ... }ˋ
+ˋˋˋ
+{ ... "DevicePciOrderMapping": { "GPU#00": "0", "GPU#01": "1", "GPU#02": "3", "GPU#03": "2" }, ... }
+ˋˋˋ
 
 Note: In most cases there is no need for this extra mapping and all miners will operate just fine. This mapping only applies to miners using the PCI deviceID for the device enumeration. More info can be found here: https://github.com/nanopool/nanominer/issues/30 https://github.com/develsoftware/GMinerRelease/issues/18 
 
@@ -428,13 +448,17 @@ Note: In most cases there is no need for this extra mapping and all miners will 
 
 Beginning with version 3.1.0 MPM makes miner and pool fees part of the profitability calculation. This will lead to somewhat lower, but more accurate profit estimates. To ignore miner and pool fees (as older versions did) add '"IgnoreFees": true' to the general section: 
 
-ˋ{ ... "SwitchingPrevention": "$SwitchingPrevention", "IgnoreFees": true, ... }ˋ
+ˋˋˋ
+{ ... "SwitchingPrevention": "$SwitchingPrevention", "IgnoreFees": true, ... }
+ˋˋˋ
 
 #### PricePenaltyFactor 
 
 Default factor with which MPM multiplies the prices reported by ALL pools. The default value is 1 (valid range is from 0.1 to 1.0). E.g. You feel that MPM is exaggerating its profit estimations by 20% for ALL pools - Set PricePenaltyFactor to 0.8: 
 
-ˋ{ ... "SwitchingPrevention": "$SwitchingPrevention", "PricePenaltyFactor": 0.8, ... }ˋ
+ˋˋˋ
+{ ... "SwitchingPrevention": "$SwitchingPrevention", "PricePenaltyFactor": 0.8, ... }
+ˋˋˋ
 
 Note: This is also a pool parameter (see *PricePenaltyFactor per pool*). If both parameters - general and pool - are present, then the pool parameter takes precedence. 
 
@@ -442,7 +466,9 @@ Note: This is also a pool parameter (see *PricePenaltyFactor per pool*). If both
 
 By default MPM hides most miner windows as to not steal focus. All miners write their output to files in the Log folder. To show the miner windows add '"ShowMinerWindow": true' to the general section: 
 
-ˋ{ ... "SwitchingPrevention": "$SwitchingPrevention", "ShowMinerWindow": true, ... }ˋ
+ˋˋˋ
+{ ... "SwitchingPrevention": "$SwitchingPrevention", "ShowMinerWindow": true, ... }
+ˋˋˋ
 
 Note: Showing the miner windows disables writing the miner output to log files. Miners of API type 'Wrapper' will remain hidden. 
 
@@ -450,14 +476,20 @@ Note: Showing the miner windows disables writing the miner output to log files. 
 
 MPM can gather the pending BTC balances from all configured pools. To display the balances of all enabled pools (excluding those that are excluded with *-ExcludeMinerName*) on the summary screen and in the web GUI add '"ShowPoolBalances": true' to the general section: 
 
-ˋ{ ... "SwitchingPrevention": "$SwitchingPrevention", "ShowPoolBalances": true ... }ˋ
+ˋˋˋ
+{ ... "SwitchingPrevention": "$SwitchingPrevention", "ShowPoolBalances": true ... }
+ˋˋˋ
 
 To display the sum of each currency in the balances (depending on 'ShowPoolBalancesExcludedPools' including those that are excluded with 'ExcludeMinerName') and the exchange rates for all currencies on the summary screen add '"ShowPoolBalancesDetails": true' to the general section: 
 
-`{ ... "SwitchingPrevention": "$SwitchingPrevention", "ShowPoolBalancesDetails": true, ... }ˋ
+`ˋˋ
+{ ... "SwitchingPrevention": "$SwitchingPrevention", "ShowPoolBalancesDetails": true, ... }
+ˋˋˋ
 
 To display the balances of all pools (including those that are excluded with *-ExcludeMinerName*) on the summary screen and in the web GUI add '"ShowPoolBalances": true' to the general section: 
 
-ˋ{ ... "SwitchingPrevention": "$SwitchingPrevention", "ShowPoolBalancesExcludedPools": true ... }ˋ
+ˋˋˋ
+{ ... "SwitchingPrevention": "$SwitchingPrevention", "ShowPoolBalancesExcludedPools": true ... }
+ˋˋˋ
 
 Note: Only balances in BTC are listed, other currencies are currently not supported.
