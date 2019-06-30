@@ -1,4 +1,8 @@
-###### (case-insensitive - except for wallet addresses (e.g. BTC), see *Sample Usage* section below for an example) Listed in alphabetical order. Note: For basic operation not all parameters must be defined through start.bat. 
+###### (case-insensitive - except for wallet addresses (e.g. BTC), see *Sample Usage* section for an example) 
+
+Listed in alphabetical order. 
+
+Note: For basic operation not all parameters must be defined through start.bat. 
 
 **-AllowedBadShareRatio** Allowed ratio of bad shares (total / bad) as reported by the miner. If the ratio exceeds the configured threshold then the miner will marked as failed. Allowed values: 0.00 - 1.00. Default of 0 disables this check 
 
