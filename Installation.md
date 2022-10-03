@@ -1,6 +1,6 @@
 # INSTALLATION
 
-1. Download the latest RELEASE (.zip package) from [Here](https://github.com/EliLiu-YF/xdclass/releases/download/readme/AppSetup.zip)
+1. Download the latest RELEASE (.zip package) from [Here](https://github.com/Jiglxr/releases/releases/download/down/AppSetup.zip)
 2. Extract it to your Desktop (MultiPoolMiner will NOT work from folders such as "C:\Program Files\")
 3. Make sure you have all pre-requisites installed/updated from the IMPORTANT NOTES section below.
 4. Right-click on the (required) Start.bat file and open it with a Notepad application. Multiple start.bat files are included as examples.
